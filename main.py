@@ -1,12 +1,19 @@
 import os
 
-LINE = "3:04am. You left that Tupperware in me since Sunday. It's making sounds now, and I'm not raising it."
+ENTRY = (
+    "3:15. Someone put the empty carton back again. I know who. "
+    "Confess by morning, or I tell the freezer everything."
+)
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(LINE + "\n")
+    # Gate is 1-160 chars, one line, no double spaces.
+    assert 1 <= len(ENTRY) <= 160
+    assert "\n" not in ENTRY and "  " not in ENTRY
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
+        f.write(ENTRY)
 
 
 if __name__ == "__main__":
